@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Advanced Math Libraries -->
+    <script src="https://unpkg.com/mathjs@11.11.0/lib/browser/math.min.js"></script>
+    <script src="https://unpkg.com/algebrite@1.4.0/dist/algebrite.bundle-for-browser.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+            </div>
+            <div class="conversations" id="conversations">
+                <!-- Conversation history will be populated here -->
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>🤖 AI Assistant</h1>
+                <div class="header-controls">
+                    <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceRecognition()" title="Voice Input">🎤</button>
+                    <div class="theme-selector">
+                        <button class="theme-btn" onclick="toggleThemeMenu()" title="Change Theme">🎨</button>
+                        <div class="theme-menu" id="themeMenu">
+                            <button onclick="setTheme('light')" class="theme-option">☀️ Light</button>
+                            <button onclick="setTheme('dark')" class="theme-option">🌙 Dark</button>
+                            <button onclick="setTheme('bbl')" class="theme-option">🎨 BBL</button>
+                            <button onclick="setTheme('gradient')" class="theme-option">🌈 Gradient</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container" id="chatContainer">
+                <!-- Welcome message -->
+                <div class="message assistant">
+                    <div class="message-content">
+                        <p>👋 <strong>Hello! Welcome!</strong> I'm your AI assistant.</p>
+                        <p>🔍 <strong>Dynamic Search:</strong> I search the web in real-time for accurate answers</p>
+                        <p>🎤 <strong>Voice Support:</strong> Speak naturally - I understand you!</p>
+                        <p>💬 <strong>Ready to help!</strong> Ask me anything and I'll find the latest information!</p>
+                        <div class="message-controls">
+                            <button class="control-btn" onclick="copyMessage(this)">📋 Copy</button>
+                            <button class="control-btn" onclick="regenerateMessage(this)">🔄 Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="voice-status" id="voiceStatus" style="display: none;">
+                    <div class="listening-indicator">
+                        <span class="pulse-dot"></span>
+                        <span id="listeningText">Listening...</span>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <textarea 
+                        class="message-input" 
+                        id="messageInput" 
+                        placeholder="Ask me anything..."
+                        onkeydown="handleKeyDown(event)"
+                    ></textarea>
+                    <button class="voice-input-btn" id="voiceInputBtn" onclick="startVoiceInput()" title="Voice Input">
+                        🎤
+                    </button>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        ➤
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
